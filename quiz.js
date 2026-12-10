@@ -132,6 +132,7 @@ function loadQuestion() {
 }
 
 
+
 function goToNext() {
   currentQuestion = currentQuestion + 1;
 
@@ -139,17 +140,58 @@ function goToNext() {
     loadQuestion();
   } else {
     answersEl.innerHTML = "";
-    questionEl.textContent = "Quiz finished!"
+    questionEl.textContent = "Quiz finished!";
 
     const resultBtn = document.createElement("button");
-    resultBtn.textContent = "Show Score";
+    resultBtn.textContent = "Se resultat";
+
     resultBtn.onclick = function() {
-      questionEl.textContent = "Quiz finished! Score: " + score + "/" + questions.length;
       answersEl.innerHTML = "";
-    };
-    answersEl.appendChild(resultBtn);
-  }
+
+      let percentage = (score / questions.length) * 100;
+
+      const result = document.createElement("p");
+
+      result.textContent = "Du fick " + score + " rätt av " + questions.length + " frågor. ";
+
+      if (percentage < 50) {
+        result.textContent += " Underkänt!";
+        result.classList.add("fail");
+        result.style.color = "red";
+        result.style.fontWeight = "bold";
+        result.style.border = "2px solid red";
+        result.style.backgroundColor = "lightcoral";
+        result.style.borderRadius = "5px";
+        result.style.display = "block";
+        result.style.width = "fit-content";
+        result.style.margin = "0 auto";
+
+      } 
+      else if (percentage <= 75) {
+        result.textContent += " Helt okej!";
+        result.classList.add("mid");
+        result.style.color = "orange";
+        result.style.fontWeight = "bold";
+        result.style.border = "2px solid orange";
+        result.style.backgroundColor = "lightyellow";
+      } 
+      else {
+        result.textContent += " Suveränt!";
+        result.classList.add("good");
+        result.style.color = "green";
+        result.style.fontWeight = "bold";
+        result.style.border = "2px solid green";
+        result.style.backgroundColor = "lightgreen";
+      }
+
+      questionEl.textContent = "Ditt resultat";
+      answersEl.appendChild(result);
+      };
+
+      answersEl.appendChild(resultBtn);
 }
+}
+
 
 
 loadQuestion();

@@ -140,3 +140,18 @@ button:hover {
   height: 100%;
   background: #e63946;
 }
+
+.fail {
+  color: red;
+  border: 2px solid red;
+}
+
+.mid {
+  color: orange;
+  border: 2px solid orange;
+}
+
+.good {
+  color: green;
+  border: 2px solid green;
+}
